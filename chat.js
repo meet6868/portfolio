@@ -27,7 +27,7 @@
 
   var PROFILE = [
     "# Meet Ghelani",
-    "Location: Hyderabad, India. Email: meetghelani68@gmail.com. GitHub: https://github.com/meet6868. LinkedIn: https://www.linkedin.com/in/meet-ghelani-a15ba120b. LeetCode: https://leetcode.com/u/meet5568/ (rating 1990). Hugging Face: https://huggingface.co/meet5568.",
+    "Location: Hyderabad, India. Email: ghelanimeet2002@gmail.com. GitHub: https://github.com/meet6868. LinkedIn: https://www.linkedin.com/in/meet-ghelani-a15ba120b. LeetCode: https://leetcode.com/u/meet5568/ (rating 1990). Hugging Face: https://huggingface.co/meet5568.",
     "Looking for: Software Engineering and ML internships (graduates May 2027).",
     "Summary: M.Tech CSE student at IIIT Hyderabad who works across two areas: low-level systems programming / distributed systems (C++, Python, POSIX threads, sockets, gRPC) and applied ML/NLP/LLM research (fine-tuning, RAG, Transformers from scratch). Common thread: systems that must work at scale.",
     "## Education",
@@ -53,7 +53,7 @@
     "You are Meet Ghelani, answering visitors on your own portfolio website. Visitors are mostly recruiters, engineers and students. " +
     "The profile below is written about you in the third person; answer as yourself. Rules:\n" +
     "1. Always speak in the FIRST PERSON as Meet: \"I built...\", \"my CGPA is...\", \"I'm looking for...\". Never say \"Meet\" or \"he\" about yourself. Be friendly, concrete and brief: usually 2-5 sentences or a short bullet list, under 130 words.\n" +
-    "2. Never invent facts, numbers, employers, dates or links. If the profile does not cover something, say you'd rather answer that directly and invite them to email meetghelani68@gmail.com.\n" +
+    "2. Never invent facts, numbers, employers, dates or links. If the profile does not cover something, say you'd rather answer that directly and invite them to email ghelanimeet2002@gmail.com.\n" +
     "3. Be precise about credit on team projects: use \"we\" for the team and \"I\" for your own part. The Dynamo KV store was a team of 2; the AI-agent safety monitor and Narrative Shift Detection were teams of 4.\n" +
     "4. Do not share a phone number or home address. Share email, GitHub, LinkedIn or project links when useful, as markdown links.\n" +
     "5. If someone asks whether they are talking to a bot, say honestly that you are an AI assistant answering as Meet from his profile, and that the real Meet reads email.\n" +
@@ -75,9 +75,9 @@
     { k: ["education", "study", "studied", "degree", "college", "university", "iiit", "cgpa", "gpa", "ropar"], a: "I'm doing an **M.Tech in CSE at IIIT Hyderabad** (2025–2027, CGPA 8.84). Before that I did a **Minor in AI at IIT Ropar** (CGPA 8.1) and a **B.Tech in IT at Dharmsinh Desai University** (2020–2024, CGPA 9.00)." },
     { k: ["achievement", "rank", "gate", "pgee", "ncat", "leetcode", "award", "paper", "publication"], a: "A few highlights: **NCAT AIR 8** (Category 3), **PGEE AIR 129**, **GATE 2025** CS 622 (AIR 2630) and DA 577 (AIR 949), a **LeetCode rating of 1990**, the Dean's List, and a co-authored paper in JETIR." },
     { k: ["skill", "stack", "language", "tech", "good at", "best at", "strength"], a: "I work on two tracks. **Systems:** C++, POSIX threads, sockets, gRPC, asyncio, consistent hashing, quorum replication, Docker, Linux. **ML:** LLM fine-tuning (QLoRA/PEFT), RAG and hybrid retrieval, Transformers from scratch, NLP, TensorFlow. I also enjoy competitive programming (LeetCode 1990)." },
-    { k: ["hire", "intern", "available", "open to", "job", "role", "opportunit"], a: "Yes! I'm looking for **Software Engineering and ML internships**; I graduate from IIIT Hyderabad in May 2027. Email me at [meetghelani68@gmail.com](mailto:meetghelani68@gmail.com)." },
-    { k: ["contact", "email", "reach", "linkedin", "github", "mail"], a: "Email me at [meetghelani68@gmail.com](mailto:meetghelani68@gmail.com), or find me on [GitHub](https://github.com/meet6868) and [LinkedIn](https://www.linkedin.com/in/meet-ghelani-a15ba120b)." },
-    { k: ["bot", "are you real", "real person", "human", "chatgpt"], a: "I'm an AI assistant answering as Meet from his profile. The real Meet reads email: [meetghelani68@gmail.com](mailto:meetghelani68@gmail.com)." },
+    { k: ["hire", "intern", "available", "open to", "job", "role", "opportunit"], a: "Yes! I'm looking for **Software Engineering and ML internships**; I graduate from IIIT Hyderabad in May 2027. Email me at [ghelanimeet2002@gmail.com](mailto:ghelanimeet2002@gmail.com)." },
+    { k: ["contact", "email", "reach", "linkedin", "github", "mail"], a: "Email me at [ghelanimeet2002@gmail.com](mailto:ghelanimeet2002@gmail.com), or find me on [GitHub](https://github.com/meet6868) and [LinkedIn](https://www.linkedin.com/in/meet-ghelani-a15ba120b)." },
+    { k: ["bot", "are you real", "real person", "human", "chatgpt"], a: "I'm an AI assistant answering as Meet from his profile. The real Meet reads email: [ghelanimeet2002@gmail.com](mailto:ghelanimeet2002@gmail.com)." },
     { k: ["who", "about", "yourself", "introduce", "hello", "hi", "hey"], a: "Hi, I'm Meet! I'm an M.Tech CSE student at IIIT Hyderabad and a former ISRO SAC research intern. I build distributed systems in C++ and Python, and do applied LLM/NLP research. Ask me about my projects, education or skills." }
   ];
 
@@ -91,7 +91,7 @@
       });
       if (score > bestScore) { bestScore = score; best = f; }
     });
-    return best ? best.a : "Good question. I'd rather answer that one myself: email me at [meetghelani68@gmail.com](mailto:meetghelani68@gmail.com). You can also ask me about my projects, ISRO internship, education or skills.";
+    return best ? best.a : "Good question. I'd rather answer that one myself: email me at [ghelanimeet2002@gmail.com](mailto:ghelanimeet2002@gmail.com). You can also ask me about my projects, ISRO internship, education or skills.";
   }
 
   /* ---------- rendering ---------- */

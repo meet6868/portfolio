@@ -21,7 +21,7 @@
     (function () {
       try {
         var q = new URLSearchParams(location.search).get("theme");
-        var t = /^(midnight|terminal|editorial)$/.test(q || "") ? q : localStorage.getItem("mg-theme");
+        var t = /^(midnight|terminal|editorial|apple)$/.test(q || "") ? q : localStorage.getItem("mg-theme");
         if (t) document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
     })();
@@ -49,6 +49,7 @@
           <button class="theme__btn" role="radio" data-set-theme="midnight" title="Midnight (Linear-inspired)" aria-label="Midnight theme"><span></span></button>
           <button class="theme__btn" role="radio" data-set-theme="terminal" title="Terminal (OpenCode-inspired)" aria-label="Terminal theme"><span></span></button>
           <button class="theme__btn" role="radio" data-set-theme="editorial" title="Editorial (Claude-inspired)" aria-label="Editorial theme"><span></span></button>
+          <button class="theme__btn" role="radio" data-set-theme="apple" title="Apple-inspired" aria-label="Apple theme"><span></span></button>
         </div>
         <button class="btn btn--primary btn--sm" data-open-chat>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -276,8 +277,8 @@
           <h2>Let's build something<br><span class="grad">that doesn't fall over.</span></h2>
           <p class="contact__lead">I'm looking for Software Engineering and ML internships. The fastest way to reach me is email.</p>
           <div class="contact__actions">
-            <a class="btn btn--primary btn--lg" href="mailto:meetghelani68@gmail.com">meetghelani68@gmail.com</a>
-            <button class="btn btn--ghost btn--lg" data-copy="meetghelani68@gmail.com">Copy email</button>
+            <a class="btn btn--primary btn--lg" href="mailto:ghelanimeet2002@gmail.com">ghelanimeet2002@gmail.com</a>
+            <button class="btn btn--ghost btn--lg" data-copy="ghelanimeet2002@gmail.com">Copy email</button>
           </div>
           <ul class="contact__links">
             <li><a href="https://github.com/meet6868" target="_blank" rel="noopener"><span class="mono">github</span> meet6868 ↗</a></li>
@@ -293,7 +294,7 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>© <span id="year">2026</span> Meet Ghelani</span>
-      <span class="muted mono small">Hand-built HTML, CSS &amp; JS · themes inspired by Linear, OpenCode &amp; Claude</span>
+      <span class="muted mono small">Hand-built HTML, CSS &amp; JS · themes inspired by Linear, OpenCode, Claude &amp; Apple</span>
       <a href="#top" class="link">Back to top ↑</a>
     </div>
   </footer>

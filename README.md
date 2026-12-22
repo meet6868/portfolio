@@ -4,7 +4,7 @@ Live: **https://meet6868.github.io/portfolio/**
 
 A hand-built static site (HTML, CSS and vanilla JS, no build step), hosted on GitHub Pages.
 
-- **Three themes**, each based on a DESIGN.md from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md): Midnight (Linear), Terminal (OpenCode) and Editorial (Claude). Visitors switch with the dots in the nav, or open a link like `?theme=terminal`.
+- **Four themes**, each based on a DESIGN.md from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md): Midnight (Linear), Terminal (OpenCode), Editorial (Claude) and Apple. Visitors switch with the dots in the nav, or open a link like `?theme=terminal`.
 - **Interactive project deck in the hero:** six stacked cards that shuffle every few seconds, each a live demo. Pick one with the tabs; autoplay pauses on hover or interaction. Link straight to a demo with `?demo=agent|dynamo|p2p|rag|lm|shell`.
   - *Agent safety:* an agent action flows through policy retrieval, the monitor, a read-only check only when a fact is hidden, then a decision. Switch to Always-check to compare tool calls.
   - *Dynamo KV:* consistent-hash ring; click a node to kill it and watch sloppy quorum and hinted handoff.
@@ -20,7 +20,7 @@ A hand-built static site (HTML, CSS and vanilla JS, no build step), hosted on Gi
 |------|---------------|
 | `index.html` | Page content: hero, about, experience, education, achievements, skills, contact |
 | `data.js` | Project list, used by the Projects grid and the chat assistant |
-| `style.css` | Styles and the three theme palettes |
+| `style.css` | Styles and the four theme palettes |
 | `main.js` | Theme switcher, project cards and filters, scroll effects |
 | `hero/deck.js` | Hero card deck: stacking, shuffle, tabs, autoplay |
 | `hero/*.js` | One file per demo scene (`kit.js` holds shared helpers) |

@@ -81,7 +81,7 @@
           ls: function () { return arg.indexOf("projects") === 0 ? projects() : ["about.txt  contact.txt  skills.txt  projects/"]; },
           projects: function () { return projects(); },
           skills: function () { return ["C++  Python  pthreads  gRPC  asyncio  Docker  Linux", "LLMs  QLoRA  RAG  Transformers  NLP  TensorFlow"]; },
-          contact: function () { return ["meetghelani68@gmail.com · github.com/meet6868"]; },
+          contact: function () { return ["ghelanimeet2002@gmail.com · github.com/meet6868"]; },
           cat: function () {
             if (arg === "about.txt") return ["I build distributed systems in C++ and Python, and do", "applied LLM / NLP research. Open to SDE & ML internships."];
             if (arg === "skills.txt") return R.skills();

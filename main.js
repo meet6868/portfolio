@@ -4,7 +4,7 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- theme switcher ---------- */
-  var THEME_COLORS = { midnight: "#010102", terminal: "#161414", editorial: "#faf9f5" };
+  var THEME_COLORS = { midnight: "#010102", terminal: "#161414", editorial: "#faf9f5", apple: "#f5f5f7" };
   function setTheme(name, save) {
     if (!THEME_COLORS[name]) name = "midnight";
     root.setAttribute("data-theme", name);

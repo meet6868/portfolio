@@ -4,6 +4,7 @@
    - midnight  → Linear   (near-black canvas, lavender accent, hairlines)
    - terminal  → OpenCode (all-monospace, TUI surfaces, 4px radii)
    - editorial → Claude   (warm cream canvas, serif display, coral accent)
+   - apple     → Apple    (parchment canvas, SF Pro, Action Blue, pill buttons)
    ===================================================================== */
 
 :root,
@@ -102,6 +103,46 @@
   --nav-bg: rgba(250, 249, 245, 0.82);
   color-scheme: light;
 }
+
+[data-theme="apple"] {
+  --canvas: #f5f5f7;
+  --surface-1: #ffffff;
+  --surface-2: #fafafc;
+  --surface-3: #f0f0f0;
+  --hairline: #e0e0e0;
+  --hairline-strong: #d2d2d7;
+  --ink: #1d1d1f;
+  --ink-muted: #333333;
+  --ink-subtle: #6e6e73;
+  --ink-tertiary: #7a7a7a;
+  --accent: #0066cc;
+  --accent-hover: #0071e3;
+  --accent-soft: rgba(0, 102, 204, 0.09);
+  --on-accent: #ffffff;
+  --live: #30b158;
+  --grad: linear-gradient(92deg, #1d1d1f, #1d1d1f);
+  --glow: none;
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+  --display-weight: 600;
+  --display-track: -0.022em;
+  --r-sm: 8px;
+  --r-md: 11px;
+  --r-lg: 18px;
+  --r-xl: 18px;
+  --shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 12px 40px -12px rgba(0, 0, 0, 0.18);
+  --nav-bg: rgba(245, 245, 247, 0.8);
+  color-scheme: light;
+}
+/* Apple: pill buttons, no grid texture, quieter chrome */
+[data-theme="apple"] .btn, [data-theme="apple"] .filter, [data-theme="apple"] .seg button { border-radius: 980px; }
+[data-theme="apple"] .filters, [data-theme="apple"] .seg { border-radius: 980px; }
+[data-theme="apple"] .hero::after { opacity: 0; }
+[data-theme="apple"] .grad { -webkit-text-fill-color: currentColor; color: var(--ink-subtle); background: none; }
+[data-theme="apple"] .hero__title { letter-spacing: -0.03em; }
+[data-theme="apple"] .track, [data-theme="apple"] .exp, [data-theme="apple"] .proj,
+[data-theme="apple"] .edu__item, [data-theme="apple"] .contact__card { border-color: transparent; }
 
 /* ---------- base ---------- */
 *,
@@ -260,6 +301,7 @@ strong { color: var(--ink); font-weight: 600; }
 .theme__btn[data-set-theme="midnight"] span { background: conic-gradient(#010102 0 50%, #5e6ad2 0); box-shadow: inset 0 0 0 1px #34343a; }
 .theme__btn[data-set-theme="terminal"] span { background: conic-gradient(#201d1d 0 50%, #30d158 0); box-shadow: inset 0 0 0 1px #646262; }
 .theme__btn[data-set-theme="editorial"] span { background: conic-gradient(#faf9f5 0 50%, #cc785c 0); box-shadow: inset 0 0 0 1px #d6ccc0; }
+.theme__btn[data-set-theme="apple"] span { background: conic-gradient(#f5f5f7 0 50%, #0066cc 0); box-shadow: inset 0 0 0 1px #d2d2d7; }
 .theme__btn:hover span { transform: scale(1.15); }
 .theme__btn[aria-checked="true"] span { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 3.5px var(--accent); }
 
