@@ -680,19 +680,107 @@
     }
   };
 
-  /* ---------- 8. ISRO CI detection: IR imagery with storms flagged early ---------- */
+  /* ---------- 8. ISRO CI detection: infrared clouds over a dark map, storms flagged early ---------- */
+  // rough coastlines (lon, lat) for the INSAT-3D view: Arabia, India, Bay of Bengal, South-East Asia
+  var LAND = [
+    // Africa horn
+    [[25, 31], [32.5, 31], [32.5, 29.9], [33.6, 27.5], [35.5, 24], [37.2, 21], [38.5, 18], [39.7, 15.5], [41.5, 13.8], [43.1, 12.6], [44, 10.5],
+      [45, 10.4], [47, 11.1], [49, 11.3], [51.2, 11.9], [51, 10.4], [50.8, 9.2], [49.5, 6.8], [48, 4.5], [46, 2], [43, -1], [41.5, -1.8], [40, -3.5],
+      [39.2, -6], [39.6, -8], [40.4, -11], [40.6, -15], [36, -20], [25, -20]],
+    // Asian mainland, from Suez round Arabia, India and Indochina to China
+    [[32.6, 31], [34.9, 29.5], [35, 28], [37, 25], [39, 21.5], [41, 18], [42.8, 15], [43.3, 12.7], [45, 12.8], [48, 14], [51, 15.2], [52.2, 16],
+      [55, 17.5], [56.5, 18.5], [57.8, 19], [58.5, 20.5], [59.8, 22.5], [58.8, 23.6], [56.4, 24.8], [56.3, 26.2], [55.5, 25.3], [54, 24.2],
+      [51.6, 24.2], [51.5, 25.9], [50.2, 26.2], [49.5, 27], [48.5, 28.5], [48, 29.9], [49.5, 30], [50.5, 29.2], [51.4, 27.9], [53, 26.8], [55, 26.6],
+      [56.5, 27.2], [57.3, 25.8], [59, 25.4], [61.6, 25.2], [64, 25.3], [66.5, 25.4], [67.2, 24.8], [68.2, 23.7], [68.5, 23.5], [70, 22.9],
+      [69.1, 22.3], [70, 21], [71, 20.7], [72.2, 21.2], [72.6, 22.2], [72.8, 21.1], [72.9, 20], [72.8, 19], [73.3, 17], [73.7, 15.5], [74.6, 13],
+      [75.2, 11.7], [76, 10], [76.6, 8.9], [77.5, 8.1], [78.2, 8.9], [79.2, 9.3], [79.8, 10.3], [79.85, 11.5], [80.2, 13], [80.1, 15], [81, 16.4],
+      [82.3, 16.6], [83.4, 17.7], [85, 19.3], [86.5, 20.2], [87, 21.5], [88.2, 21.7], [89, 21.8], [90.5, 22.4], [91.8, 22.3], [92.3, 20.7],
+      [93, 19.5], [94.2, 18], [94.4, 16], [95.2, 15.8], [97.5, 16.5], [97.8, 15], [98.4, 13], [98.6, 10], [98.3, 8], [99.5, 6.5], [100.3, 5],
+      [101, 3], [102.5, 1.8], [103.5, 1.3], [104.2, 1.5], [103.4, 4], [103, 5.5], [101.5, 6.8], [100.4, 7.5], [100, 9], [99.2, 10.5], [99.5, 12.5],
+      [100, 13.4], [100.9, 13.5], [101.5, 12.7], [102.5, 12], [103, 11], [104.5, 10.4], [105, 8.6], [106.5, 9.5], [107, 10.4], [108.9, 11.3],
+      [109.3, 13], [108.8, 15.4], [107, 17], [106.5, 18.5], [105.7, 19], [106.5, 20.3], [107.5, 21.5], [108.5, 21.6], [110, 21.2], [111.5, 21.5],
+      [113.5, 22.2], [116, 22.9], [117.5, 24], [119, 25.5], [120, 27], [121.5, 28.5], [122, 30], [122, 45], [25, 45]],
+    // Sri Lanka
+    [[79.8, 9.8], [80.2, 9.8], [81, 8.6], [81.9, 7.4], [81.7, 6.3], [80.6, 5.9], [80, 6.6], [79.8, 8], [79.9, 9]],
+    // Hainan, Taiwan, Luzon, Mindanao
+    [[108.6, 19.2], [110, 20], [111, 19.6], [110.5, 18.5], [109.5, 18.2]],
+    [[120.5, 22], [121.9, 25], [121, 25.3], [120.1, 23]],
+    [[120, 18.5], [122.2, 18.5], [122, 16], [124, 13.5], [122.5, 13.8], [121, 14], [120, 15], [119.8, 16.3]],
+    [[122, 7], [124, 6], [126.5, 7], [126, 9.5], [124, 9], [122.5, 8]],
+    // Sumatra, Java, Borneo
+    [[95.3, 5.6], [97.5, 5.2], [100, 2], [104, -1], [106, -3], [105.8, -5.8], [104.5, -5.9], [102, -4], [100.3, -1], [98.7, 1.7], [96.5, 3.5]],
+    [[105.5, -6.2], [108, -6.3], [111, -6.6], [114.5, -7.7], [113, -8.3], [110, -8.1], [106.4, -7.4]],
+    [[109, 1.5], [110, -1], [110.5, -3], [114, -3.5], [116.5, -2.2], [117.7, 1], [119, 5], [117.2, 7], [115.4, 5], [113, 3.2], [111, 1.6]]
+  ];
   S["isro"] = {
-    label: "Animation: a satellite infrared field where storm cells grow; each is flagged as convective initiation before it reaches its peak.",
+    dark: true,
+    label: "Animation: infrared clouds drift over a dark map of India and the Indian Ocean; storm cells grow and each is flagged as convective initiation before it peaks.",
     hint: "click to seed a storm",
     make: function (api) {
-      var W, H, cell = 7, storms = [], t = 0, spawn = 0.5, flagged = 0;
+      var W, H, cell = 5, storms = [], t = 0, spawn = 0.5, flagged = 0, map = null, sc = 1, lon0 = 80, lat0 = 18.5;
+      function px(lon) { return W / 2 + (lon - lon0) * sc; }
+      function py(lat) { return H / 2 - (lat - lat0) * sc; }
+      function buildMap() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        map = document.createElement("canvas");
+        map.width = Math.round(W * dpr); map.height = Math.round(H * dpr);
+        var m = map.getContext("2d");
+        m.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var og = m.createLinearGradient(0, 0, 0, H);
+        og.addColorStop(0, "#04070d"); og.addColorStop(1, "#08111f");
+        m.fillStyle = og; m.fillRect(0, 0, W, H);
+        // graticule
+        m.strokeStyle = "rgba(140,180,230,0.10)"; m.setLineDash([2, 4]); m.lineWidth = 1;
+        m.font = "500 8px " + C.mono; m.fillStyle = "rgba(160,190,230,0.38)";
+        for (var lon = 40; lon <= 130; lon += 10) {
+          var x = px(lon); if (x < 0 || x > W) continue;
+          var lab = x > 18 && x < W - 150;
+          m.beginPath(); m.moveTo(x, 0); m.lineTo(x, H); m.stroke();
+          m.textAlign = "center"; if (lab) m.fillText(lon + "°E", x, H - 4);
+        }
+        for (var lat = -10; lat <= 40; lat += 10) {
+          var y = py(lat); if (y < 30 || y > H - 14) continue;
+          m.beginPath(); m.moveTo(0, y); m.lineTo(W, y); m.stroke();
+          m.textAlign = "left"; m.fillText((lat < 0 ? -lat + "°S" : lat + "°N"), 4, y - 3);
+        }
+        m.setLineDash([]);
+        // land: fill, dot texture, coastline
+        function landPath() {
+          m.beginPath();
+          LAND.forEach(function (poly) {
+            poly.forEach(function (p, k) { k ? m.lineTo(px(p[0]), py(p[1])) : m.moveTo(px(p[0]), py(p[1])); });
+            m.closePath();
+          });
+        }
+        m.save(); landPath(); m.clip();
+        var lg = m.createLinearGradient(0, 0, 0, H);
+        lg.addColorStop(0, "#1a2739"); lg.addColorStop(1, "#131e2d");
+        m.fillStyle = lg; m.fillRect(0, 0, W, H);
+        m.fillStyle = "rgba(150,190,230,0.13)";
+        for (var yy = 1.5; yy < H; yy += 3.5) for (var xx = 1.5; xx < W; xx += 3.5) m.fillRect(xx, yy, 1, 1);
+        m.restore();
+        landPath(); m.strokeStyle = "rgba(130,185,240,0.62)"; m.lineWidth = 0.9; m.stroke();
+      }
       function add(x, y) {
-        storms.push({ x: x == null ? rnd(W * 0.1, W * 0.9) : x, y: y == null ? rnd(56, H - 24) : y, age: 0, life: rnd(6.5, 9), rad: rnd(12, 22), det: 0, dx: rnd(-6, 6) });
+        storms.push({ x: x == null ? rnd(W * 0.08, W * 0.92) : x, y: y == null ? rnd(52, H - 26) : y, age: 0, life: rnd(6.5, 9), rad: rnd(10, 18), det: 0, dx: rnd(2, 7) });
       }
       function amp(s) { var p = s.age / s.life; return p < 0.55 ? ease(p / 0.55) : Math.max(0, 1 - (p - 0.55) / 0.45); }
+      // enhanced-IR colour scale: grey cloud, then cyan, yellow, orange, red for the coldest tops
+      function irColor(I) {
+        if (I < 0.42) return "rgba(205,218,235," + ((I - 0.05) * 1.25).toFixed(3) + ")";
+        if (I < 0.56) return "rgba(90,200,255,0.8)";
+        if (I < 0.7) return "rgba(255,222,90,0.88)";
+        if (I < 0.84) return "rgba(255,140,60,0.92)";
+        if (I < 0.95) return "rgba(240,70,70,0.95)";
+        return "rgba(255,255,255,0.98)";
+      }
       function cap() { api.cap("INSAT-3D infrared · " + flagged + (flagged === 1 ? " storm flagged before it peaks" : " storms flagged before they peak")); }
       return {
-        size: function (w, h) { W = w; H = h; cell = W < 480 ? 6 : 7; cap(); },
+        size: function (w, h) {
+          W = w; H = h; cell = W < 480 ? 4 : 5;
+          sc = Math.min(Math.max(H / 26, W / 80), H / 13);
+          buildMap(); cap();
+        },
         step: function (dt) {
           t += dt; spawn -= dt;
           if (spawn <= 0 && storms.length < 4) { spawn = rnd(1.3, 2.4); add(); }
@@ -704,34 +792,54 @@
           storms = storms.filter(function (s) { return s.age < s.life; });
         },
         draw: function (c) {
+          if (map) c.drawImage(map, 0, 0, W, H);
+          // SAC Ahmedabad, where the work was done
+          var ax = px(72.6), ay = py(23.0);
+          if (ax > 0 && ax < W && ay > 28 && ay < H) {
+            dot(c, ax, ay, 2 + 4 * ((t * 0.8) % 1), "#f2b84b", 0.5 * (1 - (t * 0.8) % 1));
+            dot(c, ax, ay, 2, "#f2b84b");
+            txt(c, "SAC Ahmedabad", ax + 6, ay - 4, { s: 8, c: "rgba(242,184,75,0.85)" });
+          }
+          // cloud field: drifting low cloud plus growing storm cells
           var cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
           for (var j = 0; j < rows; j++) {
             for (var i = 0; i < cols; i++) {
-              var x = i * cell + cell / 2, y = j * cell + cell / 2;
-              var I = 0.1 + 0.09 * (Math.sin(x * 0.045 + t * 0.35) * Math.sin(y * 0.09 - t * 0.22) + Math.sin((x + y) * 0.021 + t * 0.15));
+              var x = i * cell + cell / 2, y = j * cell + cell / 2, wx = x - t * 5;
+              var n = Math.sin(wx * 0.035 + t * 0.2) * Math.sin(y * 0.075 - t * 0.15) + 0.6 * Math.sin((wx * 0.6 + y) * 0.03 + t * 0.1 + 1.3);
+              var I = Math.max(0, n - 0.45) * 0.4;
               for (var k = 0; k < storms.length; k++) {
                 var s = storms[k], dx = x - s.x, dy = y - s.y, r = s.rad * (0.6 + 0.6 * amp(s));
                 I += amp(s) * Math.exp(-(dx * dx + dy * dy) / (2 * r * r));
               }
-              I = clamp(I, 0, 1);
-              if (I < 0.04) continue;
-              c.globalAlpha = Math.min(0.9, I * 0.95); c.fillStyle = C.accent;
-              c.fillRect(i * cell, j * cell, cell - 1, cell - 1);
-              if (I > 0.62) { c.globalAlpha = (I - 0.62) * 2; c.fillStyle = C.ink; c.fillRect(i * cell, j * cell, cell - 1, cell - 1); }
+              if (I < 0.06) continue;
+              c.fillStyle = irColor(Math.min(I, 1));
+              c.fillRect(i * cell, j * cell, cell - 0.5, cell - 0.5);
             }
           }
-          c.globalAlpha = 1;
+          // satellite scan line
+          var sy = ((t / 5) % 1) * H;
+          var g = c.createLinearGradient(0, sy - 18, 0, sy);
+          g.addColorStop(0, "rgba(120,190,255,0)"); g.addColorStop(1, "rgba(120,190,255,0.16)");
+          c.fillStyle = g; c.fillRect(0, sy - 18, W, 18);
+          c.fillStyle = "rgba(120,190,255,0.22)"; c.fillRect(0, sy, W, 1);
+          // detections
           storms.forEach(function (s) {
             if (!s.det) return;
-            var r = s.rad + 10, a = Math.min(1, s.det * 3) * Math.min(1, (s.life - s.age) * 1.5);
-            c.globalAlpha = a; c.strokeStyle = C.live; c.lineWidth = 1.3; c.setLineDash([4, 3]);
+            var r = s.rad + 9, a = Math.min(1, s.det * 3) * Math.min(1, (s.life - s.age) * 1.5);
+            c.globalAlpha = a; c.strokeStyle = "#3ee27a"; c.lineWidth = 1.3; c.setLineDash([4, 3]);
             c.strokeRect(s.x - r, s.y - r, r * 2, r * 2); c.setLineDash([]); c.lineWidth = 1;
-            c.fillStyle = C.s1; var lbl = s.det < 2.2 ? "CI · early" : "CI ✓", lw = measure(lbl, 8.5, 600) + 8;
-            c.fillRect(s.x - r, s.y - r - 13, lw, 12);
-            txt(c, lbl, s.x - r + 4, s.y - r - 4, { s: 8.5, c: C.live, w: 600 });
+            var lbl = s.det < 2.2 ? "CI · early" : "CI ✓", lw = measure(lbl, 8.5, 600) + 8;
+            c.fillStyle = "rgba(4,7,13,0.85)"; c.fillRect(s.x - r, s.y - r - 13, lw, 12);
+            txt(c, lbl, s.x - r + 4, s.y - r - 4, { s: 8.5, c: "#3ee27a", w: 600 });
             c.globalAlpha = 1;
           });
-          txt(c, "LSTM · ~75% accuracy", W - 16, H - 9, { s: 8.5, a: "right", c: C.tertiary });
+          // legend: model + enhanced-IR colour scale
+          var bw = 112, bx = W - 12 - bw, by = H - 44, sw = [0.3, 0.5, 0.63, 0.77, 0.9, 1];
+          c.fillStyle = "rgba(4,7,13,0.78)"; rr(c, bx, by, bw, 36, 5); c.fill();
+          txt(c, "LSTM · ~75% accuracy", bx + 8, by + 12, { s: 8.5, c: "rgba(220,232,245,0.85)", w: 600 });
+          sw.forEach(function (v, k) { c.fillStyle = irColor(v); c.fillRect(bx + 8 + k * 16, by + 18, 16, 4); });
+          txt(c, "warm", bx + 8, by + 31, { s: 7.5, c: "rgba(200,220,240,0.6)" });
+          txt(c, "cold tops", bx + 8 + 96, by + 31, { s: 7.5, a: "right", c: "rgba(200,220,240,0.6)" });
         },
         poke: function (x, y) { if (storms.length < 7) add(x, y); }
       };
@@ -901,7 +1009,7 @@
     var id = card.id.replace(/^proj-/, ""), def = S[id];
     if (!def) return;
     var wrap = document.createElement("div");
-    wrap.className = "proj__art";
+    wrap.className = "proj__art" + (def.dark ? " proj__art--dark" : "");
     wrap.innerHTML = '<canvas role="img"></canvas><span class="proj__cap mono"></span><span class="proj__hint mono">' + K.esc(def.hint) + "</span>";
     card.insertBefore(wrap, card.firstChild);
     var canvas = wrap.firstChild, capEl = wrap.children[1];

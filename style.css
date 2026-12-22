@@ -871,3 +871,7 @@ body.chat-open .chat-fab { transform: scale(0); }
   .proj__cap { max-width: calc(100% - 32px); }
   .proj__hint { display: none; }
 }
+/* the ISRO card shows a satellite view: always dark, whatever the theme */
+.proj__art--dark { background: #04070d; border-bottom-color: #1b2533; }
+.proj__art--dark .proj__cap { background: rgba(4, 7, 13, 0.75); color: rgba(220, 232, 245, 0.85); }
+.proj__art--dark .proj__hint { color: rgba(200, 220, 240, 0.55); }
