@@ -830,3 +830,22 @@ body.chat-open .chat-fab { transform: scale(0); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ISRO experience banner */
+.exp__sky {
+  grid-column: 1 / -1; position: relative; height: 230px;
+  margin: -32px -32px 4px; border-bottom: 1px solid var(--hairline);
+  border-radius: var(--r-xl) var(--r-xl) 0 0; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--accent) 10%, var(--surface-1)), var(--surface-1) 70%);
+}
+#isroSky { display: block; width: 100%; height: 100%; }
+.exp__replay {
+  position: absolute; right: 14px; top: 12px; font-size: 11.5px; padding: 5px 10px;
+  border-radius: 999px; border: 1px solid var(--hairline-strong); background: color-mix(in srgb, var(--surface-1) 80%, transparent);
+  color: var(--ink-subtle); backdrop-filter: blur(6px);
+}
+.exp__replay:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 640px) {
+  .exp__sky { margin: -22px -22px 4px; height: 210px; }
+  .exp__replay { top: auto; bottom: 10px; }
+}
