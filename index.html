@@ -1,104 +1,346 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="midnight">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meet Ghelani - Portfolio</title>
+  <title>Meet Ghelani · Systems + ML Engineer</title>
+  <meta name="description" content="Meet Ghelani: M.Tech CSE at IIIT Hyderabad, ex-ISRO SAC research intern. Distributed systems in C++ and Python, LLM fine-tuning, RAG and NLP research.">
+  <meta name="author" content="Meet Ghelani">
+  <meta property="og:title" content="Meet Ghelani · Systems + ML Engineer">
+  <meta property="og:description" content="Distributed systems, LLMs and NLP research. M.Tech CSE @ IIIT Hyderabad, ex-ISRO SAC.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://meet6868.github.io/portfolio/">
+  <meta property="og:image" content="https://meet6868.github.io/portfolio/assets/profile.jpg">
+  <meta name="theme-color" content="#010102">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235e6ad2'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EMG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("theme");
+        var t = /^(midnight|terminal|editorial)$/.test(q || "") ? q : localStorage.getItem("mg-theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <script src="../Q6/script.js"></script>
-  <header>
-    <img src="Profile.jpg" alt="Meet Ghelani" class="profile-pic">
-    <h1>Meet Ghelani</h1>
-    <p>M.Tech CSE @ IIIT Hyderabad | AI/ML • Systems • Full-Stack</p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a href="#top" class="brand" aria-label="Meet Ghelani, home">
+        <span class="brand__mark">MG</span>
+        <span class="brand__name">Meet Ghelani</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="theme" role="radiogroup" aria-label="Design theme">
+          <button class="theme__btn" role="radio" data-set-theme="midnight" title="Midnight (Linear-inspired)" aria-label="Midnight theme"><span></span></button>
+          <button class="theme__btn" role="radio" data-set-theme="terminal" title="Terminal (OpenCode-inspired)" aria-label="Terminal theme"><span></span></button>
+          <button class="theme__btn" role="radio" data-set-theme="editorial" title="Editorial (Claude-inspired)" aria-label="Editorial theme"><span></span></button>
+        </div>
+        <button class="btn btn--primary btn--sm" data-open-chat>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Ask my AI
+        </button>
+        <button class="nav__menu" aria-label="Open menu" aria-expanded="false" data-menu>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>About Me</h2>
-      <p>Hello! I am Meet Ghelani, currently pursuing M.Tech CSE at IIIT Hyderabad. 
-         I am passionate about AI/ML, systems, and full-stack development.</p>
-    </section>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal"><span class="dot dot--live"></span> Open to SDE &amp; ML internships · 2027</p>
+          <h1 class="hero__title reveal">
+            I build systems<br>that keep working<br><span class="grad">at scale.</span>
+          </h1>
+          <p class="hero__lead reveal">
+            M.Tech CSE student at <strong>IIIT Hyderabad</strong> and former research intern at
+            <strong>ISRO's Space Application Center</strong>. I work on two things that rarely sit
+            together: low-level distributed systems in C++ and Python, and applied LLM and NLP research.
+          </p>
+          <div class="hero__cta reveal">
+            <a href="#projects" class="btn btn--primary">See my work
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://github.com/meet6868" target="_blank" rel="noopener" class="btn btn--ghost">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/meet-ghelani-a15ba120b" target="_blank" rel="noopener" class="btn btn--ghost">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+          <dl class="stats reveal">
+            <div><dt>CGPA · IIIT-H</dt><dd data-count="8.84" data-dec="2">8.84</dd></div>
+            <div><dt>LeetCode</dt><dd data-count="1990">1990</dd></div>
+            <div><dt>PGEE AIR</dt><dd>#<span data-count="129">129</span></dd></div>
+            <div><dt>NCAT AIR</dt><dd>#<span data-count="8">8</span></dd></div>
+          </dl>
+        </div>
 
-    <section>
-      <h2>Education</h2>
-      <ul>
-        <li><b>IIIT Hyderabad</b> — M.Tech in CSE (2025 – Present)</li>
-        <li><b>IIT Ropar</b> — Minor in Artificial Intelligence (2024 – 2025, CGPA: 8.1/10)</li>
-        <li><b>Dharmsinh Desai University</b> — B.Tech in IT (2020 – 2024, CGPA: 9.0/10)</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Technical Skills</h2>
-      <p><b>Languages:</b> Python, C, C++, Java, JavaScript, HTML, CSS, SQL</p>
-      <p><b>Frameworks:</b> Django, PyQt5, Selenium, TensorFlow, Scikit-learn, Bootstrap</p>
-      <p><b>Databases/Cloud:</b> PostgreSQL, MongoDB, Redis, Supabase, AWS S3</p>
-      <p><b>Tools:</b> Git, VS Code, PyCharm, Jupyter, Tesseract OCR</p>
-    </section>
-
-    <section>
-      <h2>Projects</h2>
-
-      <div class="project">
-        <h3>Looms Live + Client System <span class="duration">(Dec 2024 – Jun 2025)</span></h3>
-        <p><b>Technologies:</b> Python, PyQt5, Selenium, Tesseract OCR, Redis, Supabase</p>
-        <p>Developed a smart loom monitoring system with two parts: Looms Live (factory) and Looms Client (remote). 
-           Automated login & real-time data extraction from machine portals, used OCR for image dashboards, 
-           streamed data via Redis, logged history in Supabase, and built a PyQt5 GUI for live metrics.</p>
-        <a href="https://github.com/meet6868/Looms-Live" target="_blank" class="btn">GitHub Repo</a>
+        <div class="hero__visual reveal">
+          <div class="ring-card">
+            <div class="ring-card__bar">
+              <span class="tl"></span><span class="tl"></span><span class="tl"></span>
+              <span class="ring-card__title mono">dynamo-kv · consistent-hash ring · N=3 R=2 W=2</span>
+            </div>
+            <canvas id="ring" aria-label="Animated consistent hashing ring: keys replicate to three nodes; when a node fails, a neighbour keeps a hint and hands it off when the node recovers." role="img"></canvas>
+            <div class="ring-card__log mono" id="ringLog" aria-hidden="true"></div>
+          </div>
+          <figure class="portrait">
+            <picture>
+              <source srcset="assets/profile.webp" type="image/webp">
+              <img src="assets/profile.jpg" alt="Portrait of Meet Ghelani" width="600" height="600">
+            </picture>
+            <figcaption class="mono"><span class="dot dot--live"></span> Hyderabad, India</figcaption>
+          </figure>
+        </div>
       </div>
 
-      <div class="project">
-        <h3>Convective Initiation Detection <span class="duration">(Dec 2023 – Mar 2024)</span></h3>
-        <p><b>Technologies:</b> Python, Scikit-learn, TensorFlow, NumPy, Pandas, Basemap</p>
-        <p>Evaluated ML models (LightGBM, FNN, LSTM, RNN, SVM, RF) for convective initiation detection using 
-           INSAT-3D satellite data. Trained temporal models for short-term weather prediction and validated results 
-           using DPR ground truth data.</p>
-        <a href="https://drive.google.com/file/d/1JeFE68Yz424H9pdILhybp4zBFCjrA68W/view?usp=drive_link" target="_blank" class="btn">Project Report</a>
-      </div>
-
-      <div class="project">
-        <h3>Track Alumni <span class="duration">(Dec 2022 – Mar 2023)</span></h3>
-        <p><b>Technologies:</b> Django, HTML, CSS, Bootstrap, PostgreSQL, Celery Beat</p>
-        <p>Built a platform for colleges to manage alumni LinkedIn profiles and automate periodic data extraction. 
-           Allowed batch/group-wise management, generated analytics dashboards, and used Celery Beat for 
-           asynchronous batch processing to handle large datasets efficiently.</p>
-        <a href="https://github.com/harshadbprajapati/track-alumni/tree/database_registration" target="_blank" class="btn">GitHub Repo</a>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track mono">
+          <span>C++</span><span>POSIX threads</span><span>gRPC</span><span>asyncio</span><span>Consistent hashing</span><span>Quorum replication</span><span>Qwen3-8B · QLoRA</span><span>RAG · BM25 + embeddings</span><span>Transformers from scratch</span><span>SentencePiece</span><span>Sentence-BERT</span><span>LSTM</span><span>Docker</span><span>Linux</span><span>ESP32</span>
+          <span>C++</span><span>POSIX threads</span><span>gRPC</span><span>asyncio</span><span>Consistent hashing</span><span>Quorum replication</span><span>Qwen3-8B · QLoRA</span><span>RAG · BM25 + embeddings</span><span>Transformers from scratch</span><span>SentencePiece</span><span>Sentence-BERT</span><span>LSTM</span><span>Docker</span><span>Linux</span><span>ESP32</span>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Experience</h2>
-      <p><b>Research Intern — SAC-ISRO</b> (Dec 2023 – Mar 2024)<br>
-         Contributed to atmospheric data analysis and AI-based weather prediction 
-         using INSAT-3D satellite data.</p>
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="eyebrow">01 · About</p>
+          <h2>Two tracks, one obsession: <span class="muted">problems where scale is the hard part.</span></h2>
+        </div>
+        <div class="tracks">
+          <article class="track reveal">
+            <div class="track__icon mono">&gt;_</div>
+            <h3>Systems</h3>
+            <p>I build close to the metal: POSIX threads, TCP sockets, mutex-guarded shared state and custom
+              protocols on Linux. Most recently a Dynamo-style key-value store that lost <strong>0 of 31,146</strong>
+              writes across 15 injected node failures, and a P2P file-sharing system that moves
+              <strong>3.6 GB in about 15 s</strong>.</p>
+            <ul class="chips"><li>C++</li><li>pthreads</li><li>gRPC</li><li>asyncio</li><li>Docker</li><li>Linux</li></ul>
+          </article>
+          <article class="track reveal">
+            <div class="track__icon mono">∇θ</div>
+            <h3>Machine learning</h3>
+            <p>I fine-tune and evaluate LLMs, build retrieval systems and train models from scratch. Recent work:
+              a QLoRA-tuned Qwen3-8B safety monitor for AI agents that used <strong>about 85% fewer checks</strong>,
+              and two Transformers pretrained from scratch for Hindi and Nepali.</p>
+            <ul class="chips"><li>LLMs</li><li>QLoRA / PEFT</li><li>RAG</li><li>Transformers</li><li>NLP</li><li>TensorFlow</li></ul>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Achievements</h2>
-      <ul>
-        <li>GATE 2025 CSE score 622 (AIR 2630)</li>
-        <li>AIR 129 in PGEE (IIIT Hyderabad)</li>
-        <li>AIR 8 in NCAT</li>
-        <li>Co-authored research paper in JETIR</li>
-      </ul>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="eyebrow">02 · Experience</p>
+          <h2>Where I've worked</h2>
+        </div>
+        <article class="exp reveal">
+          <div class="exp__meta">
+            <span class="mono exp__date">Dec 2023 — Mar 2024</span>
+            <span class="tag">Internship · 4 months</span>
+          </div>
+          <div class="exp__body">
+            <h3>Research Intern · <span class="accent">ISRO Space Application Center</span></h3>
+            <p class="exp__sub">AI/ML for Weather Forecasting · Ahmedabad, Gujarat · under Dr. Neerja Sharma (EPSA-AOSG-GRD)</p>
+            <p>Forecasting where and when thunderstorms start (convective initiation) from INSAT-3D weather-satellite imagery.</p>
+            <ul class="bullets">
+              <li>Built preprocessing and feature-engineering pipelines over large multi-channel INSAT-3D satellite data.</li>
+              <li>Trained and benchmarked six models: LSTM, RNN, LightGBM, SVM, Random Forest and FNN.</li>
+              <li>Reached <strong>~75% accuracy</strong> with an LSTM on time-windowed inputs, validated against DPR ground truth matched by location and timestamp.</li>
+            </ul>
+            <div class="exp__foot">
+              <ul class="chips"><li>Python</li><li>TensorFlow</li><li>Scikit-learn</li><li>LSTM</li><li>Time series</li></ul>
+              <a class="link" href="https://drive.google.com/file/d/1JeFE68Yz424H9pdILhybp4zBFCjrA68W/view?usp=sharing" target="_blank" rel="noopener">Read the report ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section>
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:ghelanimeet2002@gmail.com">ghelanimeet2002@gmail.com</a></p>
-      <p>Phone: +91 74052 96868</p>
-      <p>LinkedIn: <a href="https://www.linkedin.com/in/meet-ghelani-a15ba120b" target="_blank">linkedin.com/in/meet-ghelani-a15ba120b</a></p>
-      <p>GitHub: <a href="https://github.com/meet6868" target="_blank">github.com/meet6868</a></p>
-      <p><a href="Meet_Ghelani_IIITHyd.pdf" target="_blank" class="btn">Download Resume (PDF)</a></p>
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section__head section__head--row reveal">
+          <div>
+            <p class="eyebrow">03 · Projects</p>
+            <h2>Selected work</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter projects">
+            <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter" data-filter="systems" role="tab" aria-selected="false">Systems</button>
+            <button class="filter" data-filter="llm" role="tab" aria-selected="false">LLMs &amp; RAG</button>
+            <button class="filter" data-filter="ml" role="tab" aria-selected="false">ML research</button>
+            <button class="filter" data-filter="build" role="tab" aria-selected="false">Builds</button>
+          </div>
+        </div>
+        <div class="projects" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section" id="education">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <p class="eyebrow">04 · Education</p>
+          <h2>Education</h2>
+        </div>
+        <div class="edu">
+          <article class="edu__item reveal">
+            <span class="mono edu__date">Jul 2025 — May 2027 (expected)</span>
+            <h3>International Institute of Information Technology, Hyderabad</h3>
+            <p>M.Tech, Computer Science &amp; Engineering</p>
+            <p class="edu__grade"><span class="mono">CGPA</span> 8.84 <span class="muted">/ 10</span></p>
+          </article>
+          <article class="edu__item reveal">
+            <span class="mono edu__date">2024 — 2025</span>
+            <h3>Indian Institute of Technology, Ropar</h3>
+            <p>Minor in Artificial Intelligence</p>
+            <p class="edu__grade"><span class="mono">CGPA</span> 8.1 <span class="muted">/ 10</span></p>
+          </article>
+          <article class="edu__item reveal">
+            <span class="mono edu__date">Jul 2020 — May 2024</span>
+            <h3>Dharmsinh Desai University, Nadiad</h3>
+            <p>B.Tech, Information Technology</p>
+            <p class="edu__grade"><span class="mono">CGPA</span> 9.00 <span class="muted">/ 10</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS + SKILLS ============ -->
+    <section class="section" id="achievements">
+      <div class="wrap split">
+        <div>
+          <div class="section__head reveal">
+            <p class="eyebrow">05 · Honours</p>
+            <h2>Achievements</h2>
+          </div>
+          <ul class="awards">
+            <li class="reveal"><span class="awards__big">AIR 8</span><div><strong>NCAT</strong> · National Creativity Aptitude Test (Category 3) <a class="link" href="https://drive.google.com/file/d/1yPsOaAOFtZGLXlsQybZzY8_3Azrplj8e/view?usp=sharing" target="_blank" rel="noopener">certificate ↗</a></div></li>
+            <li class="reveal"><span class="awards__big">AIR 129</span><div><strong>PGEE</strong> · IIIT Hyderabad postgraduate entrance exam</div></li>
+            <li class="reveal"><span class="awards__big">622</span><div><strong>GATE 2025 · CS &amp; IT</strong> · AIR 2630. Also qualified <strong>Data Science &amp; AI</strong> with 577 (AIR 949)</div></li>
+            <li class="reveal"><span class="awards__big">1990</span><div><strong>LeetCode rating</strong> · <a class="link" href="https://leetcode.com/u/meet5568/" target="_blank" rel="noopener">meet5568 ↗</a></div></li>
+            <li class="reveal"><span class="awards__big">★</span><div><strong>Dean's List</strong> · for academic excellence</div></li>
+            <li class="reveal"><span class="awards__big">Paper</span><div><strong>Stock Insight Hub: Multi-Source Data Collection and Analysis</strong> · co-author, JETIR <a class="link" href="https://drive.google.com/file/d/12iA3Gf6Bh1syjn09Q_wMQ04rv27cikD4/view?usp=sharing" target="_blank" rel="noopener">read ↗</a></div></li>
+          </ul>
+        </div>
+        <div>
+          <div class="section__head reveal">
+            <p class="eyebrow">06 · Toolkit</p>
+            <h2>Skills</h2>
+          </div>
+          <div class="skills">
+            <div class="skills__row reveal"><h4 class="mono">languages</h4><ul class="chips"><li>C++</li><li>Python</li><li>C</li><li>Java</li><li>SQL</li></ul></div>
+            <div class="skills__row reveal"><h4 class="mono">systems</h4><ul class="chips"><li>Linux / UNIX</li><li>POSIX threads</li><li>System calls</li><li>Signals &amp; IPC</li><li>Concurrency</li><li>Process management</li></ul></div>
+            <div class="skills__row reveal"><h4 class="mono">distributed</h4><ul class="chips"><li>gRPC</li><li>asyncio</li><li>Redis</li><li>Consistent hashing</li><li>Quorum replication</li><li>Vector clocks</li><li>Fault tolerance</li></ul></div>
+            <div class="skills__row reveal"><h4 class="mono">genai &amp; llms</h4><ul class="chips"><li>LoRA / QLoRA</li><li>PEFT</li><li>RAG</li><li>Hybrid retrieval</li><li>FAISS</li><li>Cross-encoders</li><li>AI agents &amp; guardrails</li><li>Hugging Face</li></ul></div>
+            <div class="skills__row reveal"><h4 class="mono">ml &amp; nlp</h4><ul class="chips"><li>Transformers</li><li>Sentence-BERT</li><li>Contrastive learning</li><li>SentencePiece</li><li>TensorFlow</li><li>Scikit-learn</li><li>LSTM / RNN</li></ul></div>
+            <div class="skills__row reveal"><h4 class="mono">tools &amp; data</h4><ul class="chips"><li>Docker</li><li>systemd</li><li>NumPy</li><li>Pandas</li><li>Jupyter</li><li>ESP32</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="contact__card reveal">
+          <p class="eyebrow">07 · Contact</p>
+          <h2>Let's build something<br><span class="grad">that doesn't fall over.</span></h2>
+          <p class="contact__lead">I'm looking for Software Engineering and ML internships. The fastest way to reach me is email.</p>
+          <div class="contact__actions">
+            <a class="btn btn--primary btn--lg" href="mailto:meetghelani68@gmail.com">meetghelani68@gmail.com</a>
+            <button class="btn btn--ghost btn--lg" data-copy="meetghelani68@gmail.com">Copy email</button>
+          </div>
+          <ul class="contact__links">
+            <li><a href="https://github.com/meet6868" target="_blank" rel="noopener"><span class="mono">github</span> meet6868 ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/meet-ghelani-a15ba120b" target="_blank" rel="noopener"><span class="mono">linkedin</span> meet-ghelani ↗</a></li>
+            <li><a href="https://leetcode.com/u/meet5568/" target="_blank" rel="noopener"><span class="mono">leetcode</span> meet5568 ↗</a></li>
+            <li><a href="https://huggingface.co/meet5568" target="_blank" rel="noopener"><span class="mono">hugging face</span> meet5568 ↗</a></li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>© 2025 Meet Ghelani</p>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year">2026</span> Meet Ghelani</span>
+      <span class="muted mono small">Hand-built HTML, CSS &amp; JS · themes inspired by Linear, OpenCode &amp; Claude</span>
+      <a href="#top" class="link">Back to top ↑</a>
+    </div>
   </footer>
+
+  <!-- ============ CHAT ============ -->
+  <button class="chat-fab" data-open-chat aria-label="Chat with Meet's AI assistant">
+    <span class="chat-fab__pulse"></span>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round"/></svg>
+  </button>
+
+  <section class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+    <header class="chat__head">
+      <div class="chat__who">
+        <span class="chat__avatar mono">MG</span>
+        <div>
+          <h2 id="chatTitle">Ask about Meet</h2>
+          <p class="chat__status"><span class="dot dot--live"></span> <span id="chatStatus">AI assistant · free LLM</span></p>
+        </div>
+      </div>
+      <div class="chat__tools">
+        <button class="icon-btn" id="chatClear" title="Clear conversation" aria-label="Clear conversation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        </button>
+        <button class="icon-btn" id="chatClose" title="Close" aria-label="Close chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="chat__log" id="chatLog" aria-live="polite"></div>
+    <div class="chat__suggest" id="chatSuggest">
+      <button>What is Meet best at?</button>
+      <button>Tell me about the Dynamo KV store</button>
+      <button>What did he do at ISRO?</button>
+      <button>Is he open to internships?</button>
+    </div>
+    <form class="chat__form" id="chatForm" autocomplete="off">
+      <input id="chatInput" type="text" maxlength="500" placeholder="Ask about projects, skills, education…" aria-label="Your question">
+      <button type="submit" class="btn btn--primary btn--icon" aria-label="Send">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </form>
+    <p class="chat__note">Answers come from a free AI model and can be wrong. For anything important, email Meet.</p>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="ring.js"></script>
+  <script src="main.js"></script>
+  <script src="chat.js"></script>
 </body>
 </html>
