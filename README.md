@@ -23,6 +23,8 @@ A hand-built static site (HTML, CSS and vanilla JS, no build step), hosted on Gi
 | `style.css` | Styles and the four theme palettes |
 | `main.js` | Theme switcher, project cards and filters, scroll effects |
 | `hero/deck.js` | Hero card deck: stacking, shuffle, tabs, autoplay |
+| `projart.js` | Animated header for every project card (one small simulation per project; click to interact) |
+| `isro.js` | Rocket-to-orbit mission animation on the ISRO experience card |
 | `hero/*.js` | One file per demo scene (`kit.js` holds shared helpers) |
 | `chat.js` | Chat assistant: system prompt, API call, offline fallback |
 

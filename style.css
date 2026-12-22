@@ -849,3 +849,25 @@ body.chat-open .chat-fab { transform: scale(0); }
   .exp__sky { margin: -22px -22px 4px; height: 210px; }
   .exp__replay { top: auto; bottom: 10px; }
 }
+
+/* Project card art (projart.js) */
+.proj__art {
+  position: relative; height: 150px; margin: -28px -28px 0;
+  border-bottom: 1px solid var(--hairline); overflow: hidden;
+  background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--accent) 8%, var(--surface-1)), var(--surface-1) 72%);
+}
+.proj--wide .proj__art { height: 170px; }
+.proj__art canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+.proj__cap, .proj__hint {
+  position: absolute; top: 11px; font-size: 10.5px; line-height: 1.2; pointer-events: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.proj__cap { left: 10px; max-width: calc(100% - 200px); color: var(--ink-subtle); padding: 3px 6px; border-radius: 5px; background: color-mix(in srgb, var(--surface-1) 78%, transparent); }
+.proj__hint { right: 16px; top: 14px; color: var(--ink-tertiary); opacity: 0; transition: opacity 0.25s; }
+.proj:hover .proj__hint { opacity: 1; }
+@media (hover: none) { .proj__hint { opacity: 0.8; } }
+@media (max-width: 640px) {
+  .proj__art { margin: -22px -22px 0; height: 150px; }
+  .proj__cap { max-width: calc(100% - 32px); }
+  .proj__hint { display: none; }
+}
