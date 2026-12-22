@@ -47,7 +47,7 @@
           }).join("")
         : '<span class="proj__private">source private</span>';
       return (
-        '<article class="proj reveal' + (i === 0 ? " proj--wide" : "") + '" data-cat="' + p.cat + '">' +
+        '<article class="proj reveal' + (i === 0 ? " proj--wide" : "") + '" id="proj-' + p.id + '" data-cat="' + p.cat + '">' +
           '<div class="proj__top"><span class="tag">' + CAT_LABEL[p.cat] + '</span><span class="proj__meta">' +
             esc(p.dates) + " · " + esc(p.team) + "</span></div>" +
           "<h3>" + esc(p.title) + "</h3>" +
@@ -104,6 +104,18 @@
     var shownInit = grid.querySelectorAll(".proj");
     if ((shownInit.length - 1) % 2 === 1) shownInit[shownInit.length - 1].classList.add("proj--wide");
   }
+
+  // used by the hero deck: show a project card, open its details and flash it
+  window.focusProject = function (id) {
+    var card = document.getElementById("proj-" + id);
+    if (!card) return;
+    if (card.classList.contains("is-hidden")) document.querySelector('.filter[data-filter="all"]').click();
+    card.classList.add("is-in");
+    var d = card.querySelector("details");
+    if (d) d.open = true;
+    card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    card.classList.remove("is-flash"); void card.offsetWidth; card.classList.add("is-flash");
+  };
 
   /* ---------- reveal on scroll ---------- */
   var reveals = document.querySelectorAll(".reveal");

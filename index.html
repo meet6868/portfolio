@@ -66,7 +66,16 @@
     <section class="hero">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow reveal"><span class="dot dot--live"></span> Open to SDE &amp; ML internships · 2027</p>
+          <div class="hero__id reveal">
+            <picture>
+              <source srcset="assets/profile.webp" type="image/webp">
+              <img src="assets/profile.jpg" alt="Portrait of Meet Ghelani" width="600" height="600">
+            </picture>
+            <div>
+              <p class="hero__name">Meet Ghelani</p>
+              <p class="eyebrow"><span class="dot dot--live"></span> Hyderabad · open to SDE &amp; ML internships</p>
+            </div>
+          </div>
           <h1 class="hero__title reveal">
             I build systems<br>that keep working<br><span class="grad">at scale.</span>
           </h1>
@@ -97,21 +106,14 @@
         </div>
 
         <div class="hero__visual reveal">
-          <div class="ring-card">
-            <div class="ring-card__bar">
-              <span class="tl"></span><span class="tl"></span><span class="tl"></span>
-              <span class="ring-card__title mono">dynamo-kv · consistent-hash ring · N=3 R=2 W=2</span>
-            </div>
-            <canvas id="ring" aria-label="Animated consistent hashing ring: keys replicate to three nodes; when a node fails, a neighbour keeps a hint and hands it off when the node recovers." role="img"></canvas>
-            <div class="ring-card__log mono" id="ringLog" aria-hidden="true"></div>
+          <div class="deck" id="deck" aria-roledescription="carousel" aria-label="Live demos of my projects"></div>
+          <div class="deck-nav">
+            <div class="deck-tabs" id="deckTabs" role="tablist" aria-label="Choose a project demo"></div>
+            <button type="button" class="deck-play" id="deckPlay" aria-pressed="false" aria-label="Pause demos">
+              <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/></svg>
+              <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4c0 .5.5.8.9.5l6.4-4.2c.4-.3.4-.8 0-1L3.9 1.3c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg>
+            </button>
           </div>
-          <figure class="portrait">
-            <picture>
-              <source srcset="assets/profile.webp" type="image/webp">
-              <img src="assets/profile.jpg" alt="Portrait of Meet Ghelani" width="600" height="600">
-            </picture>
-            <figcaption class="mono"><span class="dot dot--live"></span> Hyderabad, India</figcaption>
-          </figure>
         </div>
       </div>
 
@@ -297,7 +299,7 @@
   </footer>
 
   <!-- ============ CHAT ============ -->
-  <button class="chat-fab" data-open-chat aria-label="Chat with Meet's AI assistant">
+  <button class="chat-fab" data-open-chat aria-label="Chat with an AI version of Meet">
     <span class="chat-fab__pulse"></span>
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round"/></svg>
   </button>
@@ -307,8 +309,8 @@
       <div class="chat__who">
         <span class="chat__avatar mono">MG</span>
         <div>
-          <h2 id="chatTitle">Ask about Meet</h2>
-          <p class="chat__status"><span class="dot dot--live"></span> <span id="chatStatus">AI assistant · free LLM</span></p>
+          <h2 id="chatTitle">Ask me anything</h2>
+          <p class="chat__status"><span class="dot dot--live"></span> <span id="chatStatus">AI version of Meet</span></p>
         </div>
       </div>
       <div class="chat__tools">
@@ -322,25 +324,32 @@
     </header>
     <div class="chat__log" id="chatLog" aria-live="polite"></div>
     <div class="chat__suggest" id="chatSuggest">
-      <button>What is Meet best at?</button>
-      <button>Tell me about the Dynamo KV store</button>
-      <button>What did he do at ISRO?</button>
-      <button>Is he open to internships?</button>
+      <button>What are you best at?</button>
+      <button>How does your agent safety monitor work?</button>
+      <button>What did you do at ISRO?</button>
+      <button>Are you open to internships?</button>
     </div>
     <form class="chat__form" id="chatForm" autocomplete="off">
-      <input id="chatInput" type="text" maxlength="500" placeholder="Ask about projects, skills, education…" aria-label="Your question">
+      <input id="chatInput" type="text" maxlength="500" placeholder="Ask me about my projects, skills, education…" aria-label="Your question">
       <button type="submit" class="btn btn--primary btn--icon" aria-label="Send">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
       </button>
     </form>
-    <p class="chat__note">Answers come from a free AI model and can be wrong. For anything important, email Meet.</p>
+    <p class="chat__note">An AI answers as me from my profile and can be wrong. For anything important, email me.</p>
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
-  <script src="ring.js"></script>
   <script src="main.js"></script>
+  <script src="hero/kit.js"></script>
+  <script src="hero/agent.js"></script>
+  <script src="hero/dynamo.js"></script>
+  <script src="hero/p2p.js"></script>
+  <script src="hero/rag.js"></script>
+  <script src="hero/lm.js"></script>
+  <script src="hero/shell.js"></script>
+  <script src="hero/deck.js"></script>
   <script src="chat.js"></script>
 </body>
 </html>

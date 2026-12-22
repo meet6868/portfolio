@@ -5,8 +5,14 @@ Live: **https://meet6868.github.io/portfolio/**
 A hand-built static site (HTML, CSS and vanilla JS, no build step), hosted on GitHub Pages.
 
 - **Three themes**, each based on a DESIGN.md from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md): Midnight (Linear), Terminal (OpenCode) and Editorial (Claude). Visitors switch with the dots in the nav, or open a link like `?theme=terminal`.
-- **Live hero animation:** a consistent-hash ring that replicates keys to 3 nodes, fails a node, and shows sloppy quorum and hinted handoff (based on the Dynamo KV project).
-- **"Ask my AI" chat:** visitors ask questions about Meet. It uses the free [Pollinations](https://pollinations.ai) LLM API straight from the browser, with no server. If the service is busy, it answers from a built-in knowledge base.
+- **Interactive project deck in the hero:** six stacked cards that shuffle every few seconds, each a live demo. Pick one with the tabs; autoplay pauses on hover or interaction. Link straight to a demo with `?demo=agent|dynamo|p2p|rag|lm|shell`.
+  - *Agent safety:* an agent action flows through policy retrieval, the monitor, a read-only check only when a fact is hidden, then a decision. Switch to Always-check to compare tool calls.
+  - *Dynamo KV:* consistent-hash ring; click a node to kill it and watch sloppy quorum and hinted handoff.
+  - *P2P:* parallel piece download with SHA-256 checks; click a peer to drop it.
+  - *Legal RAG:* dense retrieval, then cross-encoder re-ranking moves the right GDPR clause to the top.
+  - *Hindi/Nepali LM:* causal attention map, pretrained vs finetuned attention sink.
+  - *POSIX shell:* a scripted session, then a pretend shell visitors can type into.
+- **"Ask my AI" chat:** an AI answers visitors in the first person, as me. It uses the free [Pollinations](https://pollinations.ai) LLM API straight from the browser, with no server. If the service is busy, it answers from a built-in knowledge base.
 
 ## Files
 
@@ -16,7 +22,8 @@ A hand-built static site (HTML, CSS and vanilla JS, no build step), hosted on Gi
 | `data.js` | Project list, used by the Projects grid and the chat assistant |
 | `style.css` | Styles and the three theme palettes |
 | `main.js` | Theme switcher, project cards and filters, scroll effects |
-| `ring.js` | Hero hash-ring animation |
+| `hero/deck.js` | Hero card deck: stacking, shuffle, tabs, autoplay |
+| `hero/*.js` | One file per demo scene (`kit.js` holds shared helpers) |
 | `chat.js` | Chat assistant: system prompt, API call, offline fallback |
 
 ## Editing
