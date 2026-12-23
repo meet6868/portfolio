@@ -5,9 +5,16 @@
    OPTIONAL: for more reliable AI answers, create a free *publishable* key (starts with "pk_")
    at https://enter.pollinations.ai and paste it below. Publishable keys are designed to sit in
    client-side code; restrict it to your site's domain in the Pollinations dashboard.
-   Without a key the keyless endpoint is used (about 1 reply per 45 s per visitor). */
+   Without a key the keyless endpoint is used (about 1 reply per 45 s per visitor).
+
+   VOICE (Sarvam AI): set VOICE_API to the URL of the Cloudflare Worker in voice-worker/ to turn on
+   the microphone button, spoken replies and Sarvam-powered text answers. The Sarvam key lives in
+   the worker as a secret, never in this file. Leave it empty to keep the text-only chat. */
 (function () {
   "use strict";
+
+  var VOICE_API = ""; // e.g. "https://meet-voice.<your-subdomain>.workers.dev"
+  var MAX_REC_SECS = 15;
 
   var PUBLISHABLE_KEY = "";
   var API_URL = PUBLISHABLE_KEY
@@ -126,6 +133,10 @@
   var sendBtn = form.querySelector("button[type=submit]");
   var suggest = document.getElementById("chatSuggest");
   var statusEl = document.getElementById("chatStatus");
+  var micBtn = document.getElementById("chatMic");
+  var voiceOn = Boolean(VOICE_API) && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && typeof window.MediaRecorder === "function";
+  var LANG_LABEL = { "hi-IN": "Hindi", "gu-IN": "Gujarati", "mr-IN": "Marathi", "bn-IN": "Bengali", "ta-IN": "Tamil", "te-IN": "Telugu",
+    "kn-IN": "Kannada", "ml-IN": "Malayalam", "pa-IN": "Punjabi", "od-IN": "Odia", "ne-IN": "Nepali", "ur-IN": "Urdu", "en-IN": "English" };
   var history = [];
   var busy = false;
   var lastSent = 0;
@@ -142,6 +153,7 @@
       n.className = "msg__src"; n.textContent = note;
       el.appendChild(n);
     }
+    if (role !== "user" && VOICE_API) addSayButton(el, text);
     log.appendChild(el);
     log.scrollTop = log.scrollHeight;
     return el;
@@ -179,10 +191,14 @@
     ask(input.value);
   });
 
-  function setBusy(b) {
+  function setBusy(b, label) {
     busy = b;
     sendBtn.disabled = b;
-    statusEl.textContent = b ? "typing…" : "AI version of Meet";
+    if (micBtn && !recorder) micBtn.disabled = b;
+    setStatus(b ? (label || "typing…") : "");
+  }
+  function setStatus(label) {
+    statusEl.textContent = label || (speaking ? "speaking…" : "AI version of Meet");
   }
 
   var cooldownUntil = 0;
@@ -253,7 +269,12 @@
     setBusy(true);
 
     var messages = [{ role: "system", content: SYSTEM_PROMPT }].concat(history.slice(-MAX_TURNS * 2));
-    var attempt = coolingSecs() > 0 ? Promise.reject(new Error("cooling down")) : callLLM(messages);
+    var free = function () { return coolingSecs() > 0 ? Promise.reject(new Error("cooling down")) : callLLM(messages); };
+    var attempt = VOICE_API
+      ? worker("/chat", { system: SYSTEM_PROMPT, messages: history.slice(-MAX_TURNS * 2) }).then(function (d) {
+          var t = cleanReply(d.reply); if (!t) throw new Error("empty reply"); return t;
+        }).catch(free)
+      : free();
     attempt.then(function (reply) {
       typing.remove();
       addMsg("bot", reply);
@@ -265,7 +286,7 @@
         var wait = coolingSecs();
         addMsg("bot", reply, wait > 0
           ? "quick answer from my profile · the free AI is back in " + wait + " s"
-          : "quick answer from my profile · the free AI service didn't respond");
+          : "quick answer from my profile · the AI service didn't respond");
         history.push({ role: "assistant", content: reply });
       });
     }).then(function () {
@@ -274,4 +295,157 @@
       input.focus();
     });
   }
+  /* ---------- Sarvam voice (via the Cloudflare Worker) ---------- */
+  var TIMEOUT_VOICE_MS = 45000;
+  function worker(path, body) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, TIMEOUT_VOICE_MS);
+    var isForm = typeof FormData !== "undefined" && body instanceof FormData;
+    return fetch(VOICE_API.replace(/\/+$/, "") + path, {
+      method: "POST",
+      headers: isForm ? undefined : { "Content-Type": "application/json" },
+      body: isForm ? body : JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) { var e = new Error(d.error || "HTTP " + r.status); e.status = r.status; throw e; }
+        return d;
+      });
+    }, function (err) { clearTimeout(timer); throw err; });
+  }
+
+  // one shared audio element; a reply's button toggles play/stop
+  var player = new Audio(), speaking = false, playingBtn = null;
+  function stopAudio() {
+    player.pause();
+    speaking = false;
+    if (playingBtn) { playingBtn.classList.remove("is-on"); playingBtn.innerHTML = SAY_IDLE; playingBtn = null; }
+    if (!busy) setStatus("");
+  }
+  player.addEventListener("ended", stopAudio);
+  function playAudio(src, btn) {
+    stopAudio();
+    player.src = src;
+    playingBtn = btn || null;
+    if (btn) { btn.classList.add("is-on"); btn.innerHTML = SAY_STOP; }
+    speaking = true; setStatus("speaking…");
+    return player.play().catch(function () { stopAudio(); });
+  }
+  function audioSrc(d) { return "data:audio/" + (d.format === "wav" ? "wav" : "mpeg") + ";base64," + d.audio; }
+
+  var SAY_IDLE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg> Listen';
+  var SAY_STOP = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> Stop';
+  var SAY_LOAD = '<span class="say-spin" aria-hidden="true"></span> Loading';
+  function addSayButton(el, text) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "msg__say"; b.innerHTML = SAY_IDLE;
+    b.setAttribute("aria-label", "Listen to this reply");
+    b.addEventListener("click", function () {
+      if (b.classList.contains("is-on")) { stopAudio(); return; }
+      if (b._src) { playAudio(b._src, b); return; }
+      if (b._loading) return;
+      b._loading = true; b.innerHTML = SAY_LOAD;
+      worker("/tts", { text: text, lang: el._lang || "" }).then(function (d) {
+        b._loading = false; b._src = audioSrc(d); playAudio(b._src, b);
+      }).catch(function (err) {
+        b._loading = false; b.innerHTML = SAY_IDLE;
+        showToast && showToast(err.status === 429 ? err.message : "Voice isn't available right now");
+      });
+    });
+    el.appendChild(b);
+    return b;
+  }
+
+  // recording
+  var recorder = null, recTimer = null, recStart = 0, placeholder = input.placeholder;
+  function pickType() {
+    var types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+    for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(types[i])) return types[i];
+    return "";
+  }
+  function recUI(on) {
+    micBtn.classList.toggle("is-rec", on);
+    micBtn.setAttribute("aria-pressed", String(on));
+    micBtn.setAttribute("aria-label", on ? "Stop and send" : "Ask by voice");
+    input.disabled = on;
+    sendBtn.disabled = on || busy;
+    if (!on) { clearInterval(recTimer); input.placeholder = placeholder; setStatus(""); }
+  }
+  function tick() {
+    var s = Math.floor((Date.now() - recStart) / 1000);
+    input.value = "";
+    input.placeholder = "Listening… 0:" + (s < 10 ? "0" : "") + s + "  ·  tap ■ to send";
+    if (s >= MAX_REC_SECS) stopRec();
+  }
+  function startRec() {
+    stopAudio();
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
+      var type = pickType(), chunks = [];
+      try { recorder = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 32000 } : undefined); }
+      catch (e) { recorder = new MediaRecorder(stream); }
+      recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      recorder.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        var mime = (recorder && recorder.mimeType) || type || "audio/webm";
+        var secs = (Date.now() - recStart) / 1000;
+        recorder = null; recUI(false);
+        var blob = new Blob(chunks, { type: mime.split(";")[0] });
+        if (secs < 0.7 || blob.size < 1200) { showToast && showToast("Tap the mic, speak, then tap ■ to send"); return; }
+        sendVoice(blob);
+      };
+      recorder.start(250);
+      recStart = Date.now();
+      recUI(true); setStatus("listening…"); tick();
+      recTimer = setInterval(tick, 250);
+    }).catch(function () {
+      addMsg("bot", "I need microphone permission to hear you. You can allow it in the address bar, or just type your question.");
+    });
+  }
+  function stopRec() { if (recorder && recorder.state !== "inactive") recorder.stop(); }
+
+  function sendVoice(blob) {
+    suggest.hidden = true;
+    var ext = /mp4/.test(blob.type) ? "m4a" : /ogg/.test(blob.type) ? "ogg" : "webm";
+    var userEl = addMsg("user", "🎤 …");
+    userEl.classList.add("msg--voice");
+    var typing = document.createElement("div");
+    typing.className = "msg msg--bot";
+    typing.innerHTML = '<span class="typing" aria-label="Assistant is thinking"><i></i><i></i><i></i></span>';
+    log.appendChild(typing); log.scrollTop = log.scrollHeight;
+    setBusy(true, "thinking…");
+
+    var fd = new FormData();
+    fd.append("audio", blob, "speech." + ext);
+    fd.append("system", SYSTEM_PROMPT);
+    fd.append("history", JSON.stringify(history.slice(-MAX_TURNS * 2)));
+    worker("/voice", fd).then(function (d) {
+      typing.remove();
+      if (!d.transcript) { userEl.remove(); addMsg("bot", d.error || "I couldn't catch that. Could you try again?"); return; }
+      var label = LANG_LABEL[d.lang] && d.lang !== "en-IN" ? " · " + LANG_LABEL[d.lang] : "";
+      userEl.innerHTML = "<p>" + esc(d.transcript) + '</p><span class="msg__voice">🎤 voice' + label + "</span>";
+      history.push({ role: "user", content: d.transcript });
+      var reply = cleanReply(d.reply);
+      var botEl = addMsg("bot", reply);
+      botEl._lang = d.lang;
+      history.push({ role: "assistant", content: reply });
+      save();
+      var btn = botEl.querySelector(".msg__say");
+      if (d.audio && btn) { btn._src = audioSrc(d); playAudio(btn._src, btn); }
+    }).catch(function (err) {
+      typing.remove(); userEl.remove();
+      addMsg("bot", err.status === 429 && err.message ? err.message
+        : "My voice service isn't responding right now. You can still type your question, or email me at [ghelanimeet2002@gmail.com](mailto:ghelanimeet2002@gmail.com).");
+    }).then(function () { setBusy(false); });
+  }
+
+  if (micBtn && voiceOn) {
+    micBtn.hidden = false;
+    placeholder = input.placeholder = "Type, or tap the mic to talk…";
+    micBtn.addEventListener("click", function () {
+      if (recorder) stopRec();
+      else if (!busy) startRec();
+    });
+  }
+  document.getElementById("chatClose").addEventListener("click", function () { stopRec(); stopAudio(); });
 })();

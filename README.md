@@ -26,12 +26,14 @@ A hand-built static site (HTML, CSS and vanilla JS, no build step), hosted on Gi
 | `projart.js` | Animated header for every project card (one small simulation per project; click to interact) |
 | `isro.js` | Rocket-to-orbit mission animation on the ISRO experience card |
 | `hero/*.js` | One file per demo scene (`kit.js` holds shared helpers) |
-| `chat.js` | Chat assistant: system prompt, API call, offline fallback |
+| `chat.js` | Chat assistant: system prompt, API call, offline fallback, Sarvam voice (mic + Listen) |
+| `voice-worker/` | Cloudflare Worker that keeps the Sarvam key secret and calls speech-to-text, chat and text-to-speech |
 
 ## Editing
 
 - Add or change a project in `data.js`. The grid and the chatbot both update.
 - Other profile facts for the chatbot are in `PROFILE` in `chat.js`.
 - For more reliable AI answers, set `PUBLISHABLE_KEY` in `chat.js` to a free Pollinations publishable key (`pk_…`) from https://enter.pollinations.ai.
+- Voice assistant (Sarvam AI): deploy `voice-worker/worker.js` as a free Cloudflare Worker with your Sarvam key as the `SARVAM_API_KEY` secret, then set `VOICE_API` in `chat.js` to the worker's URL. Step-by-step guide: [voice-worker/README.md](voice-worker/README.md).
 
 Preview locally: `python3 -m http.server` and open http://localhost:8000.
