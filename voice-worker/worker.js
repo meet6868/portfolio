@@ -128,7 +128,8 @@ async function chat(env, system, messages, lang, voice) {
   let rules = "";
   if (voice) {
     rules += "\n\nThis reply will be spoken aloud by a voice. Answer in 1 to 3 short sentences (under 60 words). " +
-      "Use plain text only: no markdown, lists, emojis or URLs. Say \"email me\" or \"it's on my GitHub\" instead of reading links.";
+      "Use plain text only: no markdown, lists, emojis, URLs or email addresses. Never read out links. " +
+      "Only if the visitor asks where to find something or how to contact you, mention it in words (for example, the code is on my GitHub).";
   }
   if (lang && lang !== "en-IN" && LANG_NAMES[lang]) {
     rules += "\nThe visitor is speaking " + LANG_NAMES[lang] + ". Reply in " + LANG_NAMES[lang] + " in its native script, keeping technical terms in English.";

@@ -13,7 +13,7 @@
 (function () {
   "use strict";
 
-  var VOICE_API = ""; // e.g. "https://meet-voice.<your-subdomain>.workers.dev"
+  var VOICE_API = "https://meet-voice.ghelanimeet2002.workers.dev";
   var MAX_REC_SECS = 15;
 
   var PUBLISHABLE_KEY = "";
