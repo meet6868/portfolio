@@ -4,8 +4,8 @@
    secret (SARVAM_API_KEY) and exposes three small endpoints to the site only:
 
      POST /chat   { system, messages }                      -> { reply }
-     POST /voice  multipart: audio, system, history (JSON)  -> { transcript, lang, reply, audio, format }
-     POST /tts    { text, lang? }                           -> { audio, format, lang }
+     POST /voice  multipart: audio, system, history (JSON)  -> { transcript, lang, reply, emotion, audio, format }
+     POST /tts    { text, lang?, emotion? }                 -> { audio, format, lang }
      GET  /       health check                              -> { ok, key }
 
    Flow for a voice question: Sarvam speech-to-text (detects the language) -> Sarvam chat model
@@ -124,11 +124,34 @@ function speakable(text) {
 }
 
 /* ---------- Sarvam calls ---------- */
+// tone of voice: the chat model starts a spoken reply with one of these tags, and the voice follows it
+const EMOTIONS = {
+  cheerful:   { pace: 1.08, pitch: 0.08,  loudness: 1.05, temperature: 0.75 },
+  excited:    { pace: 1.15, pitch: 0.14,  loudness: 1.15, temperature: 0.85 },
+  warm:       { pace: 1.0,  pitch: 0.04,  loudness: 1.0,  temperature: 0.7 },
+  calm:       { pace: 0.95, pitch: 0,     loudness: 0.95, temperature: 0.55 },
+  thoughtful: { pace: 0.92, pitch: -0.04, loudness: 0.95, temperature: 0.6 },
+  apologetic: { pace: 0.94, pitch: -0.06, loudness: 0.9,  temperature: 0.6 }
+};
+
+// "[cheerful] Oh nice!" -> { emotion: "cheerful", text: "Oh nice!" }; stray tags anywhere are removed
+function splitEmotion(text) {
+  let emotion = "warm";
+  const m = /^\s*\[([a-z]+)\]\s*/i.exec(text);
+  if (m && EMOTIONS[m[1].toLowerCase()]) { emotion = m[1].toLowerCase(); text = text.slice(m[0].length); }
+  text = text.replace(/\[(cheerful|excited|warm|calm|thoughtful|apologetic)\]\s*/gi, "").trim();
+  return { emotion, text };
+}
+
 async function chat(env, system, messages, lang, voice) {
   let rules = "";
   if (voice) {
-    rules += "\n\nThis reply will be spoken aloud by a voice. Answer in 1 to 3 short sentences (under 60 words). " +
-      "Use plain text only: no markdown, lists, emojis, URLs or email addresses. Never read out links. " +
+    rules += "\n\nYou are talking out loud with the visitor, like a friendly phone call, and your words will be spoken by a voice. " +
+      "Sound like a real, warm person, not a bot: use contractions and short natural sentences, react to what they said " +
+      "(for example \"Oh, good question!\" or \"Ha, fair enough.\") when it fits, and don't start every reply the same way. " +
+      "Answer in 1 to 3 short sentences (under 55 words). Now and then, end with a short follow-up question. " +
+      "Start your reply with exactly one tone tag that matches how you would say it: [cheerful], [excited], [warm], [calm], [thoughtful] or [apologetic]. " +
+      "After the tag use plain text only: no markdown, lists, emojis, URLs or email addresses, and never read out links. " +
       "Only if the visitor asks where to find something or how to contact you, mention it in words (for example, the code is on my GitHub).";
   }
   if (lang && lang !== "en-IN" && LANG_NAMES[lang]) {
@@ -140,29 +163,36 @@ async function chat(env, system, messages, lang, voice) {
     model: CHAT_MODEL,
     messages: [{ role: "system", content: system + rules }].concat(messages),
     max_tokens: voice ? 300 : 500,
-    temperature: 0.4
+    temperature: voice ? 0.6 : 0.4
   };
   const data = await sarvam(env, "/v2/chat/completions", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
   });
   const msg = data.choices && data.choices[0] && data.choices[0].message;
-  const text = String((msg && msg.content) || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
-  if (!text) throw fail("empty reply", 502);
-  return text;
+  const raw = String((msg && msg.content) || "").replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  const out = splitEmotion(raw);
+  if (!out.text) throw fail("empty reply", 502);
+  return out;
 }
 
-async function tts(env, text, lang) {
+async function tts(env, text, lang, emotion) {
   const spoken = speakable(text).slice(0, LIMITS.ttsChars);
   if (!spoken) throw fail("nothing to say", 400);
   const code = TTS_LANGS.has(lang) ? lang : lang === "ne-IN" ? "hi-IN" : guessLang(spoken);
-  const data = await sarvam(env, "/text-to-speech", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      text: spoken, language_code: code, model: TTS_MODEL, speaker: SPEAKER,
-      pace: 1.05, speech_sample_rate: 24000, output_audio_codec: "mp3"
-    })
-  });
+  const base = { text: spoken, language_code: code, model: TTS_MODEL, speaker: SPEAKER, speech_sample_rate: 24000, output_audio_codec: "mp3" };
+  const tone = EMOTIONS[emotion] || EMOTIONS.warm;
+  let data;
+  try {
+    data = await sarvam(env, "/text-to-speech", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({}, base, tone))
+    });
+  } catch (e) {
+    // if this voice model rejects a tone setting, fall back to the plain voice
+    if (e.status !== 502) throw e;
+    data = await sarvam(env, "/text-to-speech", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({}, base, { pace: tone.pace }))
+    });
+  }
   const audio = data.audios && data.audios[0];
   if (!audio) throw fail("no audio returned", 502);
   return { audio, format: "mp3", lang: code };
@@ -206,8 +236,8 @@ export default {
     try {
       if (url.pathname === "/chat") {
         const body = await req.json();
-        const reply = await chat(env, cleanSystem(body.system), cleanMessages(body.messages), "", false);
-        return json({ reply }, 200, cors);
+        const out = await chat(env, cleanSystem(body.system), cleanMessages(body.messages), "", false);
+        return json({ reply: out.text }, 200, cors);
       }
 
       if (url.pathname === "/voice") {
@@ -222,18 +252,18 @@ export default {
         const heard = await stt(env, audio);
         if (!heard.transcript) return json({ transcript: "", error: "I couldn't hear anything. Try again a little closer to the mic." }, 200, cors);
         const messages = cleanMessages((Array.isArray(history) ? history : []).concat([{ role: "user", content: heard.transcript }]));
-        const reply = await chat(env, system, messages, heard.lang, true);
+        const out = await chat(env, system, messages, heard.lang, true);
         let speech = null;
-        try { speech = await tts(env, reply, heard.lang); } catch (e) { speech = null; }
+        try { speech = await tts(env, out.text, heard.lang, out.emotion); } catch (e) { speech = null; }
         return json({
-          transcript: heard.transcript, lang: heard.lang, reply,
+          transcript: heard.transcript, lang: heard.lang, reply: out.text, emotion: out.emotion,
           audio: speech ? speech.audio : null, format: speech ? speech.format : null
         }, 200, cors);
       }
 
       if (url.pathname === "/tts") {
         const body = await req.json();
-        const out = await tts(env, String(body.text || "").slice(0, 3000), String(body.lang || ""));
+        const out = await tts(env, String(body.text || "").slice(0, 3000), String(body.lang || ""), String(body.emotion || "warm"));
         return json(out, 200, cors);
       }
 

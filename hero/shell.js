@@ -83,7 +83,7 @@
           skills: function () { return ["C++  Python  pthreads  gRPC  asyncio  Docker  Linux", "LLMs  QLoRA  RAG  Transformers  NLP  TensorFlow"]; },
           contact: function () { return ["ghelanimeet2002@gmail.com · github.com/meet6868"]; },
           cat: function () {
-            if (arg === "about.txt") return ["I build distributed systems in C++ and Python, and do", "applied LLM / NLP research. Open to SDE & ML internships."];
+            if (arg === "about.txt") return ["I build distributed systems in C++ and Python, and do", "applied LLM / NLP research. Open to SDE & ML roles; can join immediately."];
             if (arg === "skills.txt") return R.skills();
             if (arg === "contact.txt") return R.contact();
             return ["cat: " + (arg || "") + ": No such file or directory"];

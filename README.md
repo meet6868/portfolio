@@ -27,6 +27,8 @@ A hand-built static site (HTML, CSS and vanilla JS, no build step), hosted on Gi
 | `isro.js` | Rocket-to-orbit mission animation on the ISRO experience card |
 | `hero/*.js` | One file per demo scene (`kit.js` holds shared helpers) |
 | `chat.js` | Chat assistant: system prompt, API call, offline fallback, Sarvam voice (mic + Listen) |
+| `voice.js` | Hands-free "Talk to me" voice agent: Siri-style overlay, listens, detects when you stop talking, replies with emotion, loops |
+| `assets/voice/` | Pre-recorded greetings (English and Hindi) so opening the voice agent costs nothing |
 | `voice-worker/` | Cloudflare Worker that keeps the Sarvam key secret and calls speech-to-text, chat and text-to-speech |
 
 ## Editing

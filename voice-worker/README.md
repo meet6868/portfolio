@@ -57,6 +57,17 @@ uses Sarvam for typed questions too (the old free model and the offline answers 
 
 After changing `worker.js`, paste it into the Cloudflare editor again and click **Deploy**.
 
+## Emotion
+
+For spoken replies the chat model starts its answer with a tone tag (`[cheerful]`, `[excited]`, `[warm]`,
+`[calm]`, `[thoughtful]`, `[apologetic]`). The worker removes the tag and sets the voice's pace, pitch,
+loudness and expressiveness to match (see `EMOTIONS` in `worker.js`). The site also tints its voice orb by tone.
+
+## Greetings
+
+`assets/voice/greet-en.mp3` and `greet-hi.mp3` are generated once with this worker's `/tts` and served as
+files, so opening the voice agent does not call Sarvam. If you change `SPEAKER`, generate them again.
+
 ## Cost notes
 
 - Cloudflare Workers free plan: 100,000 requests a day. A voice question is one request.

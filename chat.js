@@ -35,7 +35,7 @@
   var PROFILE = [
     "# Meet Ghelani",
     "Location: Hyderabad, India. Email: ghelanimeet2002@gmail.com. GitHub: https://github.com/meet6868. LinkedIn: https://www.linkedin.com/in/meet-ghelani-a15ba120b. LeetCode: https://leetcode.com/u/meet5568/ (rating 1990). Hugging Face: https://huggingface.co/meet5568.",
-    "Looking for: Software Engineering and ML internships (graduates May 2027).",
+    "Looking for: Software Engineering and ML roles and internships. Available to join immediately (no waiting until graduation).",
     "Summary: M.Tech CSE student at IIIT Hyderabad who works across two areas: low-level systems programming / distributed systems (C++, Python, POSIX threads, sockets, gRPC) and applied ML/NLP/LLM research (fine-tuning, RAG, Transformers from scratch). Common thread: systems that must work at scale.",
     "## Education",
     "- IIIT Hyderabad: M.Tech, Computer Science & Engineering, Jul 2025 - May 2027 (expected), CGPA 8.84/10.",
@@ -82,7 +82,7 @@
     { k: ["education", "study", "studied", "degree", "college", "university", "iiit", "cgpa", "gpa", "ropar"], a: "I'm doing an **M.Tech in CSE at IIIT Hyderabad** (2025–2027, CGPA 8.84). Before that I did a **Minor in AI at IIT Ropar** (CGPA 8.1) and a **B.Tech in IT at Dharmsinh Desai University** (2020–2024, CGPA 9.00)." },
     { k: ["achievement", "rank", "gate", "pgee", "ncat", "leetcode", "award", "paper", "publication"], a: "A few highlights: **NCAT AIR 8** (Category 3), **PGEE AIR 129**, **GATE 2025** CS 622 (AIR 2630) and DA 577 (AIR 949), a **LeetCode rating of 1990**, the Dean's List, and a co-authored paper in JETIR." },
     { k: ["skill", "stack", "language", "tech", "good at", "best at", "strength"], a: "I work on two tracks. **Systems:** C++, POSIX threads, sockets, gRPC, asyncio, consistent hashing, quorum replication, Docker, Linux. **ML:** LLM fine-tuning (QLoRA/PEFT), RAG and hybrid retrieval, Transformers from scratch, NLP, TensorFlow. I also enjoy competitive programming (LeetCode 1990)." },
-    { k: ["hire", "intern", "available", "open to", "job", "role", "opportunit"], a: "Yes! I'm looking for **Software Engineering and ML internships**; I graduate from IIIT Hyderabad in May 2027. Email me at [ghelanimeet2002@gmail.com](mailto:ghelanimeet2002@gmail.com)." },
+    { k: ["hire", "intern", "available", "open to", "job", "role", "opportunit", "join", "joining", "notice", "start"], a: "Yes! I'm looking for **Software Engineering and ML roles and internships**, and I can **join immediately**. Email me at [ghelanimeet2002@gmail.com](mailto:ghelanimeet2002@gmail.com)." },
     { k: ["contact", "email", "reach", "linkedin", "github", "mail"], a: "Email me at [ghelanimeet2002@gmail.com](mailto:ghelanimeet2002@gmail.com), or find me on [GitHub](https://github.com/meet6868) and [LinkedIn](https://www.linkedin.com/in/meet-ghelani-a15ba120b)." },
     { k: ["bot", "are you real", "real person", "human", "chatgpt"], a: "I'm an AI assistant answering as Meet from his profile. The real Meet reads email: [ghelanimeet2002@gmail.com](mailto:ghelanimeet2002@gmail.com)." },
     { k: ["who", "about", "yourself", "introduce", "hello", "hi", "hey"], a: "Hi, I'm Meet! I'm an M.Tech CSE student at IIIT Hyderabad and a former ISRO SAC research intern. I build distributed systems in C++ and Python, and do applied LLM/NLP research. Ask me about my projects, education or skills." }
@@ -161,7 +161,7 @@
 
   function greet() {
     log.innerHTML = "";
-    addMsg("bot", "Hi, I'm Meet 👋 (well, an AI version of me). Ask me about my **projects**, my **ISRO internship**, **education** or whether I'm **open to roles**.");
+    addMsg("bot", "Hi, I'm Meet 👋 (well, an AI version of me). Ask me about my **projects**, my **ISRO internship**, **education** or **when I can join**.");
     history.forEach(function (m) { addMsg(m.role, m.content); });
     suggest.hidden = history.length > 0;
   }
@@ -448,4 +448,26 @@
     });
   }
   document.getElementById("chatClose").addEventListener("click", function () { stopRec(); stopAudio(); });
+
+  // shared with voice.js (the hands-free voice agent), so both keep one conversation
+  window.MeetAI = {
+    voiceApi: VOICE_API,
+    system: SYSTEM_PROMPT,
+    history: function () { return history.slice(-MAX_TURNS * 2); },
+    worker: worker,
+    record: function (role, text, extra) {
+      extra = extra || {};
+      history.push({ role: role, content: text });
+      save();
+      if (!log.children.length) return; // the chat renders history when it is first opened
+      var el = addMsg(role, text);
+      if (role === "user" && extra.voice) {
+        var label = LANG_LABEL[extra.lang] && extra.lang !== "en-IN" ? " · " + LANG_LABEL[extra.lang] : "";
+        el.innerHTML = "<p>" + esc(text) + '</p><span class="msg__voice">🎤 voice' + label + "</span>";
+      }
+      if (extra.lang) el._lang = extra.lang;
+    },
+    stop: function () { stopRec(); stopAudio(); },
+    openChat: open
+  };
 })();
