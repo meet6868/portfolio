@@ -53,7 +53,7 @@
     "- Dean's List for academic excellence.",
     "- Publication: co-author of 'Stock Insight Hub: Multi-Source Data Collection and Analysis' in JETIR.",
     "## Skills",
-    "Languages: C++, Python, C, Java, SQL. Systems: Linux/UNIX, POSIX threads, system calls, signals, IPC, concurrency, process management. Distributed: gRPC, asyncio, Redis, consistent hashing, quorum replication, vector clocks, eventual consistency, fault tolerance. GenAI/LLMs: LoRA/QLoRA, PEFT, RAG, hybrid retrieval (BM25 + embeddings), FAISS, cross-encoder re-ranking, AI agents and guardrails, Hugging Face, LLM pretraining from scratch. ML/NLP: Transformers, Sentence-BERT, contrastive learning, SentencePiece, TensorFlow, Scikit-learn, LSTM/RNN, time series. Tools: Docker, systemd, NumPy, Pandas, Jupyter, ESP32."
+    "Languages: C++, Python, C, SQL. Systems: Linux/UNIX, POSIX threads, system calls, signals, IPC, concurrency, process management. Distributed: gRPC, asyncio, Redis, consistent hashing, quorum replication, vector clocks, eventual consistency, fault tolerance. GenAI/LLMs: LoRA/QLoRA, PEFT, RAG, hybrid retrieval (BM25 + embeddings), FAISS, cross-encoder re-ranking, AI agents and guardrails, Hugging Face, LLM pretraining from scratch. ML/NLP: Transformers, Sentence-BERT, contrastive learning, SentencePiece, TensorFlow, Scikit-learn, LSTM/RNN, time series. Tools: Docker, systemd, NumPy, Pandas, Jupyter."
   ].join("\n");
 
   var SYSTEM_PROMPT =
